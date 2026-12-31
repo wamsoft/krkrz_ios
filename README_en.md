@@ -114,7 +114,8 @@ described in [docs/ios-config.md](docs/ios-config.md) (in Japanese).
 | `deploymentTarget` / `devices` / `orientations` | Minimum iOS version, supported devices (iPhone / iPad), screen orientations |
 | `graphics` | `gles` (default; OpenGL ES, GL features such as Canvas / Shader are available) / `metal` (SDL_Renderer only) |
 | `repl` | Whether to build in the browser REPL (`-replweb`). Distribution builds never include it, regardless of this setting |
-| `a11y` | Whether to build in screen reader (VoiceOver) support. Elements dialogs, `setGameA11y` / `a11yLayers` nodes and `announce` are exposed to VoiceOver. Enabled by default |
+| `a11y` | Whether to build in screen reader (VoiceOver) support. Dialogs, `setGameA11y` / `a11yLayers` nodes and `announce` are exposed to VoiceOver. Enabled by default |
+| `elements` | Whether to build in Elements screens (`ElementsDialog`). Default `false` (the standard screens are PocketDialog) |
 | `icon` | App icon (1024x1024 PNG). [docs/icon.md](docs/icon.md) |
 | `ipa.baseName` | Output file name of `make ipa` |
 | `infoPlist` / `entitlements` | Extra Info.plist keys, entitlements |
@@ -181,16 +182,16 @@ Setting `Window.enableTouch = true` also delivers `onTouch*` events.
 
 ## Screen reader (VoiceOver)
 
-Enabled by default (`"a11y"` in `ios-config.json`). Elements dialogs are read and operable with VoiceOver
-without extra work. UI drawn on Layers can be exposed with `ElementsDialog.setGameA11y` / `a11yLayers`, and any
-text can be read with `ElementsDialog.announce`. See the engine documentation (the accessibility guide) and the
+Enabled by default (`"a11y"` in `ios-config.json`). Dialogs (PocketDialog / ElementsDialog) are read and operable with VoiceOver
+without extra work. UI drawn on Layers can be exposed with `PocketDialog.setGameA11y` / `a11yLayers`, and any
+text can be read with `PocketDialog.announce`. See the engine documentation (the accessibility guide) and the
 core demo `data/a11y`. Setting `"a11y": false` stops exposing anything to the OS (the API still works).
 Building it in adds about 0.35 MB to the executable.
 
 - On a device: Settings > Accessibility > VoiceOver. Choosing VoiceOver in Settings > Accessibility >
   Accessibility Shortcut lets you toggle it by triple-clicking the side button
 - On the Simulator: VoiceOver is not available; check elements, names, frames and actions with Xcode's Accessibility Inspector
-- In the REPL: `.a11y` shows the accessibility tree, `.a11ylog` the speech log, and `ElementsDialog.a11yActive` whether an assistive technology is connected
+- In the REPL: `.a11y` shows the accessibility tree, `.a11ylog` the speech log, and `PocketDialog.a11yActive` whether an assistive technology is connected
 
 ## iOS-specific plugins
 

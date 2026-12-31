@@ -131,9 +131,14 @@ message(STATUS "[krkrz_ios] dist=${APP_DIST} MASTER=${MASTER}")
 # (含まれると Xcode が «Generic Xcode Archive» 扱いにして ipa 書き出しに失敗する)
 set(CMAKE_XCODE_ATTRIBUTE_SKIP_INSTALL YES)
 option(KRKRZ_BUILD_TESTS "" OFF)
-option(KRKRZ_USE_ELEMENTS "" ON)
+# Elements の画面 (ElementsDialog): ios-config.json の "elements"。標準の画面は PocketDialog なので、使う作品だけ組み込む
+if(NOT DEFINED APP_ELEMENTS)
+    set(APP_ELEMENTS OFF)
+endif()
+set(KRKRZ_USE_ELEMENTS ${APP_ELEMENTS} CACHE BOOL "" FORCE)
+message(STATUS "[krkrz_ios] elements=${APP_ELEMENTS}")
 
-# 同じ窓に重ねる入力画面 (PocketDialog)。既定は本体に任せる (Elements を外したときだけ入る)。
+# 同じ窓に重ねる入力画面 (PocketDialog)。既定は本体に任せる (ON)。
 # 環境変数 KRKRZ_USE_POCKETDIALOG=ON / OFF で指定できる。
 # PocketJS の C SDK は kzpocket が作る (要 bun・Rust と、下のターゲットの標準ライブラリ)
 if(DEFINED ENV{KRKRZ_USE_POCKETDIALOG})
@@ -151,7 +156,7 @@ else()
 endif()
 set(KZPOCKET_SDK_TRIPLE "${_pocket_triple}" CACHE STRING "PocketJS target")
 set(KZPOCKET_SDK_ENV "IPHONEOS_DEPLOYMENT_TARGET=${CMAKE_OSX_DEPLOYMENT_TARGET}" CACHE STRING "environment for the PocketJS build")
-# 読み上げ (VoiceOver): ios-config.json の "a11y"。 Elements のダイアログ等を AccessKit 経由で
+# 読み上げ (VoiceOver): ios-config.json の "a11y"。 ダイアログ等を AccessKit 経由で
 # UIAccessibility へ出す (krkrz_dev doc/specification/accessibility.md)
 if(NOT DEFINED APP_A11Y)
     set(APP_A11Y ON)
