@@ -76,6 +76,9 @@ set(VCPKG_OVERLAY_PORTS "${CMAKE_CURRENT_SOURCE_DIR}/vcpkg-ports" CACHE PATH "" 
 
 project(krkrz_ios C CXX OBJC OBJCXX)
 
+# ビルドした人のホームのパスをアプリに残さない (SDL3 にも効くよう、ターゲットを作る前に読む)
+include(${KRKRZ_DIR}/cmake/AppleHomePath.cmake OPTIONAL)
+
 # ----------------------------------------------------
 # krkrz setup
 # ----------------------------------------------------
