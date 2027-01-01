@@ -1,4 +1,4 @@
-<!-- source_hash: 83c0405962dd -->
+<!-- source_hash: ffc3bb28e215 -->
 # krkrz_ios — Kirikiri Z for iOS
 
 [日本語](README.md) | English
